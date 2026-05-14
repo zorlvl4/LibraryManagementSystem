@@ -83,12 +83,3 @@ U003,ADMIN,Carol Williams,
 ```
 
 ---
-
-## Design Highlights
-
-- **Strategy Pattern** — `SortStrategy<T>` lets callers swap sorting algorithms at runtime
-- **Template Method** — `User` defines the contract; `Student`, `Teacher`, `Admin` implement `canBorrow()`
-- **Singleton** — `Library.getInstance()` is the single source of truth
-- **Recursive search** — `SearchService.searchByTitleRecursive()` uses a private recursive helper
-- **Deduplication** — search results expose at most one copy per unique content key (ISBN, title+director, etc.)
-- **Exception hierarchy** — `LibraryException` base class with six typed subclasses
