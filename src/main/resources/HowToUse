@@ -1,0 +1,28 @@
+##Getting Started
+To begin, the system automatically initializes by reading the users.csv and books.csv files located in the resources folder. This ensures that all existing library data is loaded into memory immediately upon startup
+
+##Understanding User Roles
+Students: Can borrow up to 5 items, but are restricted to Books only
+Teachers: Have a higher borrowing limit of 10 items and can borrow any item type (Books, DVDs, or Magazines)
+Admins: Act as system overseers. They cannot borrow items themselves but have exclusive access to generate system-wide reports and perform data backups
+
+##How to borrow and Return items
+To borrow an item, you must provide a User object and an Item object to the system. The software automatically performs the following checks
+
+1.Availability: It verifies if the item is currently IN_STORE
+
+2.Eligibility: It checks if the user has reached their borrowing limit (5 for students, 10 for teachers)
+
+3.Type Validation: It ensures Students are not attempting to borrow non-book items
+
+Note: If any of these rules are violated, the system will throw a LibraryOperationException
+
+##Searching the Catalog
+Finding items is fast and flexible. You can search by Title or Author using a keyword. The system provides two methods for searching:
+
+Stream Search: Utilizes modern Java Functional Programming for high-speed filtering.
+
+Recursive Search: Uses a classic algorithmic approach to navigate the item list.
+
+##Administrative Tasks & Data Safety
+Administrators can call the Reportable interface methods to see a complete breakdown of which items are currently borrowed, lost, or in the store.
