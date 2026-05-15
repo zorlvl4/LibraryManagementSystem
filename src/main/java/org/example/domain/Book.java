@@ -38,7 +38,6 @@ public class Book extends Item {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Book book)) return false;
-        // Compare business keys (ISBN), NOT the unique ID
         return isbn != null && isbn.equals(book.isbn);
     }
 
